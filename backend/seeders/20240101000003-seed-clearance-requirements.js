@@ -1,0 +1,156 @@
+"use strict";
+import { v4 as uuidv4 } from "uuid";
+import { departmentIds } from "./20240101000002-seed-departments.js";
+
+export async function up(queryInterface) {
+  await queryInterface.bulkInsert("clearance_requirements", [
+    // Academic
+    {
+      id: uuidv4(),
+      departmentId: departmentIds.academic,
+      title: "Completed Coursework Confirmation",
+      description: "Confirmation that all coursework and assignments have been submitted.",
+      isDocumentRequired: false,
+      isMandatory: true,
+      sortOrder: 1,
+      isActive: true,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    },
+    {
+      id: uuidv4(),
+      departmentId: departmentIds.academic,
+      title: "Examination Fees Receipt",
+      description: "Upload proof of payment for examination fees.",
+      isDocumentRequired: true,
+      acceptedFileTypes: "pdf,jpg,png",
+      isMandatory: true,
+      sortOrder: 2,
+      isActive: true,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    },
+    // Library
+    {
+      id: uuidv4(),
+      departmentId: departmentIds.library,
+      title: "Library Clearance Form",
+      description: "Confirm all borrowed books have been returned and fines cleared.",
+      isDocumentRequired: false,
+      isMandatory: true,
+      sortOrder: 1,
+      isActive: true,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    },
+    {
+      id: uuidv4(),
+      departmentId: departmentIds.library,
+      title: "Fine Payment Receipt (if applicable)",
+      description: "Upload receipt if you had any library fines to clear.",
+      isDocumentRequired: false,
+      acceptedFileTypes: "pdf,jpg,png",
+      isMandatory: false,
+      sortOrder: 2,
+      isActive: true,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    },
+    // Finance
+    {
+      id: uuidv4(),
+      departmentId: departmentIds.finance,
+      title: "Fee Statement",
+      description: "Upload your current fee statement from the student portal.",
+      isDocumentRequired: true,
+      acceptedFileTypes: "pdf",
+      isMandatory: true,
+      sortOrder: 1,
+      isActive: true,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    },
+    {
+      id: uuidv4(),
+      departmentId: departmentIds.finance,
+      title: "Payment Confirmation",
+      description: "Upload bank slip or payment confirmation for all outstanding fees.",
+      isDocumentRequired: true,
+      acceptedFileTypes: "pdf,jpg,png",
+      isMandatory: true,
+      sortOrder: 2,
+      isActive: true,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    },
+    // ICT
+    {
+      id: uuidv4(),
+      departmentId: departmentIds.ict,
+      title: "Equipment Return Confirmation",
+      description: "Confirm all university ICT equipment has been returned.",
+      isDocumentRequired: false,
+      isMandatory: true,
+      sortOrder: 1,
+      isActive: true,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    },
+    // Accommodation
+    {
+      id: uuidv4(),
+      departmentId: departmentIds.accommodation,
+      title: "Room Key Return",
+      description: "Confirm room keys and all hostel property have been returned.",
+      isDocumentRequired: false,
+      isMandatory: true,
+      sortOrder: 1,
+      isActive: true,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    },
+    {
+      id: uuidv4(),
+      departmentId: departmentIds.accommodation,
+      title: "Hostel Fee Receipt",
+      description: "Upload receipt confirming full payment of hostel fees.",
+      isDocumentRequired: true,
+      acceptedFileTypes: "pdf,jpg,png",
+      isMandatory: true,
+      sortOrder: 2,
+      isActive: true,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    },
+    // Student Affairs
+    {
+      id: uuidv4(),
+      departmentId: departmentIds.studentAffairs,
+      title: "Student Union Clearance",
+      description: "Confirm all student union obligations have been fulfilled.",
+      isDocumentRequired: false,
+      isMandatory: true,
+      sortOrder: 1,
+      isActive: true,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    },
+    // Sports
+    {
+      id: uuidv4(),
+      departmentId: departmentIds.sports,
+      title: "Sports Equipment Return",
+      description: "Return all borrowed sports equipment.",
+      isDocumentRequired: false,
+      isMandatory: true,
+      sortOrder: 1,
+      isActive: true,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    },
+  ]);
+}
+
+export async function down(queryInterface) {
+  await queryInterface.bulkDelete("clearance_requirements", null, {});
+}

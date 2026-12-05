@@ -1,0 +1,59 @@
+roles:
+  student:
+    permissions:
+      - clearance:create
+      - clearance:read_own
+      - clearance:submit
+      - clearance:resubmit
+      - clearance:track
+      - documents:upload
+      - documents:read_own
+      - profile:read_own
+      - profile:update_own
+      - certificate:download_own
+      - notifications:read_own
+      - notifications:mark_read
+
+  department_officer:
+    permissions:
+      - clearance:read_department
+      - clearance:approve
+      - clearance:reject
+      - clearance:request_information
+      - documents:read_department
+      - dashboard:department
+      - notifications:read_own
+      - notifications:mark_read
+      - profile:read_own
+      - profile:update_own
+
+  hod:
+    permissions:
+      - clearance:read_department
+      - clearance:approve
+      - clearance:reject
+      - clearance:review
+      - reports:department
+      - dashboard:department
+      - notifications:read_own
+      - notifications:mark_read
+      - profile:read_own
+      - profile:update_own
+
+  registrar:
+    permissions:
+      - clearance:read_all
+      - clearance:finalize
+      - clearance:reopen
+      - certificate:generate
+      - certificate:verify
+      - reports:institution
+      - dashboard:institution
+      - notifications:read_own
+      - notifications:mark_read
+      - profile:read_own
+      - profile:update_own
+
+  admin:
+    permissions:
+      - "*"
